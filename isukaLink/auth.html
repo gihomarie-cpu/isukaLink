@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In or Register — isukaLink</title>
+    <meta
+      name="description"
+      content="Sign in or register for isukaLink farmer, veterinarian, and administrator services."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body data-page="auth">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="./index.html" class="brand-wordmark">isukaLink</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="./index.html#tools-gallery" class="nav-link">Tools Gallery</a>
+          <a href="./index.html#vet-care" class="nav-link">Veterinary Care</a>
+          <a href="./index.html#contact" class="nav-link">Contact</a>
+        </nav>
+        <a href="./index.html" class="btn btn-leaf btn-sm">Home</a>
+      </div>
+    </header>
+
+    <main class="auth-page">
+      <div class="auth-page-intro">
+        <p class="hero-kicker">Karambi Sector · Nyamasheke District</p>
+        <h1>Welcome to your farming community.</h1>
+        <p>Sign in to continue, or register as a farmer or veterinarian.</p>
+      </div>
+
+      <section id="auth-main" class="auth-card" aria-labelledby="auth-heading">
+        <div class="auth-card-heading">
+          <div>
+            <h2 id="auth-heading">Member access</h2>
+            <p>Prototype access for the local farming community.</p>
+          </div>
+          <div class="segmented-tabs" role="tablist" aria-label="Account action">
+            <button type="button" class="segmented-btn active" data-action="switch-auth" data-tab="login" role="tab" aria-selected="true">Sign in</button>
+            <button type="button" class="segmented-btn" data-action="switch-auth" data-tab="register" role="tab" aria-selected="false">Register</button>
+          </div>
+        </div>
+
+        <form id="login-form" class="form-stack">
+          <div>
+            <label class="field-label" for="login-id">Username</label>
+            <input id="login-id" type="text" class="field-input" placeholder="Emanuel" autocomplete="username" required />
+          </div>
+          <div>
+            <label class="field-label" for="login-pw">Password</label>
+            <input id="login-pw" type="password" class="field-input" placeholder="Password" autocomplete="current-password" required />
+          </div>
+          <div id="login-error" class="notice-banner notice-err" role="alert" hidden></div>
+          <button type="submit" class="btn btn-forest auth-submit">Sign In</button>
+          <p class="prototype-note">Prototype administrator access: <strong>Emanuel</strong> / <strong>12345</strong></p>
+        </form>
+
+        <form id="register-form" class="form-stack" hidden>
+          <div class="form-row-2">
+            <div>
+              <label class="field-label" for="reg-role">Role</label>
+              <select id="reg-role" class="field-select">
+                <option value="farmer">Farmer</option>
+                <option value="vet">Veterinarian</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="reg-id">National ID / Member ID</label>
+              <input id="reg-id" type="text" class="field-input mono" placeholder="e.g. FRM-125" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label class="field-label" for="reg-name">Full Name</label>
+              <input id="reg-name" type="text" class="field-input" placeholder="Full name" required />
+            </div>
+            <div>
+              <label class="field-label" for="reg-phone">Phone Number</label>
+              <input id="reg-phone" type="tel" class="field-input" placeholder="+250 78..." required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label class="field-label" for="reg-region">Sector &amp; District</label>
+              <input id="reg-region" type="text" class="field-input" value="Karambi Sector, Nyamasheke District" readonly />
+            </div>
+            <div>
+              <label class="field-label" for="reg-pw">Password</label>
+              <input id="reg-pw" type="password" class="field-input" placeholder="At least 4 characters" required />
+            </div>
+          </div>
+          <div id="reg-error" class="notice-banner notice-err" role="alert" hidden></div>
+          <p class="prototype-note">Registration is for layout preview only. Your details will not be saved.</p>
+          <button type="submit" class="btn btn-forest auth-submit">Register</button>
+        </form>
+      </section>
+
+      <section id="auth-pending" class="auth-card pending-card" hidden aria-live="polite">
+        <span class="pending-icon" aria-hidden="true">✓</span>
+        <h2>Registration preview</h2>
+        <p id="pending-message"></p>
+        <div class="pending-actions">
+          <button type="button" class="btn btn-forest" data-action="return-to-login">Back to sign in</button>
+          <a href="./index.html" class="btn btn-outline">Back to home</a>
+        </div>
+      </section>
+
+      <aside class="auth-contact">
+        Need help? Contact <a href="tel:+250788412309">+250 788 412 309</a>
+      </aside>
+    </main>
+
+    <script defer src="./main.js"></script>
+  </body>
+</html>
