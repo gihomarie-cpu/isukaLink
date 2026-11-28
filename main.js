@@ -528,7 +528,7 @@ function renderBookedToolsWorkspace(user) {
         </div>
         <div class="workspace-profile">
           <strong>${escapeHtml(user.fullName)}</strong>
-          <span>Administrator · Prototype</span>
+          <span>Administrator</span>
           <button type="button" data-action="logout">Sign out</button>
         </div>
       </aside>
@@ -546,9 +546,7 @@ function renderBookedToolsWorkspace(user) {
         <main class="workspace-content booked-tools-content">
           <div class="booked-tools-heading">
             <div>
-              <p class="hero-kicker">Live prototype view</p>
               <h1>Booked tools</h1>
-              <p>Bookings created in this browser session appear here. No account or booking database is connected.</p>
             </div>
             <div class="booked-tools-count"><strong>${bookings.length}</strong><span>active bookings</span></div>
           </div>
@@ -1105,7 +1103,7 @@ function bindEvents() {
       const pwVal = document.getElementById('login-pw').value;
       ui.loginId = idVal;
       if (idVal.toLowerCase() !== 'emanuel' || pwVal !== '12345') {
-        ui.loginError = 'The name or password does not match the prototype administrator account.';
+        ui.loginError = "The username or email doesn't match.";
         render();
         return;
       }
@@ -1135,7 +1133,7 @@ function bindEvents() {
       }
 
       ui.regError = '';
-      ui.registrationMessage = `${fullName ? `Thanks, ${fullName}. ` : 'Thanks. '}This prototype does not save registration details.`;
+      ui.registrationMessage = `${fullName ? `Thanks, ${fullName}. ` : 'Thanks. '}We will contact you by email or telephone. Stay tuned!`;
       render();
     });
   }
