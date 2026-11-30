@@ -1002,9 +1002,11 @@ function render() {
 
   const user = currentUser();
   const landingShell = document.querySelector('.landing-shell');
+  const helpSection = document.getElementById('help-documentation');
   const contactSection = document.getElementById('contact');
   const siteFooter = document.querySelector('.site-footer');
   if (landingShell) landingShell.hidden = Boolean(user);
+  if (helpSection) helpSection.hidden = Boolean(user);
   if (contactSection) contactSection.hidden = Boolean(user);
   if (siteFooter) siteFooter.hidden = Boolean(user);
   let html = '';
